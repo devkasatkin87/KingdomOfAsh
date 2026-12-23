@@ -3,7 +3,7 @@ public class Main
     public static void main(String[] args) {
         Warrior arthas = new Warrior(new Weapon("Sword", 10), "Arthas", 1, 100, 100, 10, 5, 0.15, 5);
         Mage jaina = new Mage(new Weapon("Staff", 5), "Jaina", 1, 70, 70, 50, 50, 10, 0.1, 2);
-        Archer legalas = new Archer(new Weapon("Longbou", 7), "Legalas", 1, 80, 80, 5, 10, 0.1, 3, 10, 10);
+        Archer legalas = new Archer(new Weapon("Longbow", 7), "Legalas", 1, 80, 80, 5, 10, 0.1, 3, 10, 10);
 
         Attackable[] attackers = {arthas, jaina, legalas};
         GameCharacter[] party = {arthas, jaina, legalas};
@@ -19,8 +19,8 @@ public class Main
                 try {
                     attacker.attack(monster);
                     if (monster.isDead()) break;
-                } catch (IllegalStateException exсeption) {
-                    System.out.println(exсeption.getMessage());
+                } catch (IllegalStateException exception) {
+                    System.out.println(exception.getMessage());
                 }
             }
             jaina.regenerateMana();
