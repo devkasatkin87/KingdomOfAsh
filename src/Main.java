@@ -14,7 +14,11 @@ public class Main
         int totalDamage = 0;
 
         for (int i = 0; i < 20; i++) {
-            if (monster.isDead()) break;
+            if (monster.isDead()) {
+                isVictory = true;
+                break;
+            }
+            jaina.regenerateMana();
             for (Attackable attacker : attackers) {
                 try {
                     attacker.attack(monster);
@@ -23,7 +27,6 @@ public class Main
                     System.out.println(exception.getMessage());
                 }
             }
-            jaina.regenerateMana();
             countRounds++;
         }
 
@@ -32,7 +35,6 @@ public class Main
         for (GameCharacter character : party) {
             if (monster.isDead()) {
                 character.levelUp();
-                isVictory = true;
             }
             character.show();
         }
@@ -41,7 +43,7 @@ public class Main
         System.out.println("BATTLE RESULTS");
         System.out.println("====================================");
         System.out.println();
-        System.out.println("RESULT: " + (isVictory?"VICTORY":"LOSE"));
+        System.out.println("RESULT: " + (isVictory?"VICTORY":"DRAW"));
         System.out.println("ROUNDS: " + countRounds);
         for (GameCharacter character : party) {
             System.out.println(character.getName());

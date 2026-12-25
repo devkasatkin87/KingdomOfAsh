@@ -82,7 +82,7 @@ abstract class GameCharacter implements Defendable{
 
     public boolean isCriticalHealth() {
         if (this.isDead()) return false;
-        return (double) this.health / this.maxHealth < 0.3;
+        return (double) this.health / this.maxHealth < CRITICAL_HEALTH_RATIO;
     }
 
     @Override
@@ -94,7 +94,7 @@ abstract class GameCharacter implements Defendable{
         System.out.println("==================================");
     }
 
-    private void showBasicsStats() {
+    private void showBasicStats() {
         System.out.println("----------------------------------");
         System.out.println(this.getName());
         System.out.println("----------------------------------");
@@ -111,15 +111,15 @@ abstract class GameCharacter implements Defendable{
         System.out.println("Critical Strike Chance: " + this.getCriticalChance()*100 + "%");
     }
 
-    private void ShowStatus() {
+    private void showStatus() {
         System.out.println("Is alive?: " + (this.isDead()? "DEAD" : "ALIVE"));
     }
 
     public final void show() {
-        this.showBasicsStats();
+        this.showBasicStats();
         this.showClassStats();
         this.showEquipment();
-        this.ShowStatus();
+        this.showStatus();
     }
 
     protected abstract void increaseClassStats();

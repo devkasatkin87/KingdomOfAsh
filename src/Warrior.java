@@ -31,8 +31,11 @@ class Warrior extends GameCharacter implements Attackable {
             System.out.println(this.getName() + " attacks " + target.getName());
             System.out.println(this.getName() + " deals " + physicalDamage + " damage");
             System.out.println("==================================");
+            int healthBefore =  target.getHealth();
             target.defend(physicalDamage);
-            this.addDealDemage(physicalDamage);
+            int healthAfter = target.getHealth();
+            int actualDamage = physicalDamage - healthAfter;
+            this.addDealDemage(actualDamage);
         }
     }
 
