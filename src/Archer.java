@@ -39,7 +39,7 @@ class Archer extends GameCharacter implements Attackable {
 
     private void spendArrows(int amount) {
         if (hasEnoughArrows(amount)) {
-            this.arrows = Math.max(0, this.arrows - amount);
+            this.arrows -= amount;
         } else {
             throw new IllegalStateException("Not enough arrows");
         }

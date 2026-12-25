@@ -24,14 +24,16 @@ public class Main
                     System.out.println(exception.getMessage());
                 }
             }
-            jaina.regenerateMana();
+            if (!isVictory) {
+                jaina.regenerateMana();
+            }
             countRounds++;
         }
 
         monster.show();
 
         for (GameCharacter character : party) {
-            if (monster.isDead()) {
+            if (isVictory) {
                 character.levelUp();
             }
             character.show();
