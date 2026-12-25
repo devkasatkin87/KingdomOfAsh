@@ -40,9 +40,8 @@ class Mage extends GameCharacter implements Attackable, Healable {
                 System.out.println(this.getName() + " attacks " + target.getName());
                 System.out.println(this.getName() + " deals " + magicDamage + " damage");
                 System.out.println("==================================");
-                target.defend(magicDamage);
                 this.spendMana(ATTACK_MANA_COST);
-                this.addDealDemage(magicDamage);
+                this.dealDamage(target, magicDamage);
             } else {
                 throw new IllegalStateException("Not enough mana");
             }

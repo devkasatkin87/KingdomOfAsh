@@ -10,29 +10,31 @@ public class Main
         Warrior monster = new Warrior(new Weapon("Fists", 5), "Monster", 1, 1000, 1000, 10, 5, 0.15, 2);
 
         int countRounds = 0;
-        boolean isVictory = false;
+        boolean isVictory = monster.isDead();
         int totalDamage = 0;
 
         for (int i = 0; i < 20; i++) {
-            if (monster.isDead()) break;
+            if (isVictory) break;
             for (Attackable attacker : attackers) {
                 try {
                     attacker.attack(monster);
-                    if (monster.isDead()) break;
+                    isVictory = monster.isDead();
+                    if (isVictory) break;
                 } catch (IllegalStateException exception) {
                     System.out.println(exception.getMessage());
                 }
             }
-            jaina.regenerateMana();
+            if (!isVictory) {
+                jaina.regenerateMana();
+            }
             countRounds++;
         }
 
         monster.show();
 
         for (GameCharacter character : party) {
-            if (monster.isDead()) {
+            if (isVictory) {
                 character.levelUp();
-                isVictory = true;
             }
             character.show();
         }
@@ -41,13 +43,13 @@ public class Main
         System.out.println("BATTLE RESULTS");
         System.out.println("====================================");
         System.out.println();
-        System.out.println("RESULT: " + (isVictory?"VICTORY":"LOSE"));
+        System.out.println("RESULT: " + (isVictory?"VICTORY":"DRAW"));
         System.out.println("ROUNDS: " + countRounds);
         for (GameCharacter character : party) {
             System.out.println(character.getName());
-            System.out.println("Damage dealt: " + character.getDealDamage());
+            System.out.println("Damage dealt: " + character.getDamageDealt());
             System.out.println();
-            totalDamage += character.getDealDamage();
+            totalDamage += character.getDamageDealt();
         }
         System.out.println("Total damage: " + totalDamage);
 

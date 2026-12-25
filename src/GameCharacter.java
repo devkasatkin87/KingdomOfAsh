@@ -6,9 +6,9 @@ abstract class GameCharacter implements Defendable{
     private double criticalChance;
     private Weapon weapon;
     private int armour;
-    private int dealDamage;
+    private int damageDealt;
 
-    private final double CRITICAL_HEALTH_RATIO = 0.3;
+    private static final double CRITICAL_HEALTH_RATIO = 0.3;
 
     public GameCharacter(Weapon weapon, String name, int level, int health, int maxHealth, double criticalChance, int armour) {
         if (name == null || name.isBlank()) throw new IllegalArgumentException("Name cannot be blank");
@@ -55,13 +55,13 @@ abstract class GameCharacter implements Defendable{
         return this.armour;
     }
 
-    public int getDealDamage() {
-        return this.dealDamage;
+    public int getDamageDealt() {
+        return this.damageDealt;
     }
 
-    protected void addDealDemage(int damage) {
+    protected void addDamageDealt(int damage) {
         if (damage < 0) throw new IllegalArgumentException("Damage cannot be negative");
-        this.dealDamage += damage;
+        this.damageDealt += damage;
     }
 
     private void sufferDamage(int damage) {
@@ -82,7 +82,7 @@ abstract class GameCharacter implements Defendable{
 
     public boolean isCriticalHealth() {
         if (this.isDead()) return false;
-        return (double) this.health / this.maxHealth < 0.3;
+        return (double) this.health / this.maxHealth < CRITICAL_HEALTH_RATIO;
     }
 
     @Override
@@ -94,7 +94,7 @@ abstract class GameCharacter implements Defendable{
         System.out.println("==================================");
     }
 
-    private void showBasicsStats() {
+    private void showBasicStats() {
         System.out.println("----------------------------------");
         System.out.println(this.getName());
         System.out.println("----------------------------------");
@@ -111,15 +111,15 @@ abstract class GameCharacter implements Defendable{
         System.out.println("Critical Strike Chance: " + this.getCriticalChance()*100 + "%");
     }
 
-    private void ShowStatus() {
+    private void showStatus() {
         System.out.println("Is alive?: " + (this.isDead()? "DEAD" : "ALIVE"));
     }
 
     public final void show() {
-        this.showBasicsStats();
+        this.showBasicStats();
         this.showClassStats();
         this.showEquipment();
-        this.ShowStatus();
+        this.showStatus();
     }
 
     protected abstract void increaseClassStats();
@@ -153,5 +153,13 @@ abstract class GameCharacter implements Defendable{
             return false;
         }
         return true;
+    }
+
+    protected final void dealDamage(GameCharacter target, int damage) {
+        int healthBefore =  target.getHealth();
+        target.defend(damage);
+        int healthAfter = target.getHealth();
+        int actualDamage = healthBefore - healthAfter;
+        this.addDamageDealt(actualDamage);
     }
 }
