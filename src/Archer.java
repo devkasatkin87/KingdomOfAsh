@@ -4,7 +4,7 @@ class Archer extends GameCharacter implements Attackable {
     private int arrows;
     private final int maxArrows;
 
-    private final int SPENT_ARROWS_COUNT = 1;
+    private static final int SPENT_ARROWS_COUNT = 1;
 
     public Archer(Weapon weapon, String name, int level, int health, int maxHealth, int strength, int agility, double criticalChance, int armour, int arrows, int maxArrows) {
         super(weapon, name, level, health, maxHealth, criticalChance, armour);
@@ -34,7 +34,7 @@ class Archer extends GameCharacter implements Attackable {
 
     private boolean hasEnoughArrows(int amount) {
         if (amount < 0) throw new IllegalArgumentException("Arrows cannot be negative");
-        return amount >= this.arrows;
+        return this.arrows >= amount;
     }
 
     private void spendArrows(int amount) {
@@ -53,15 +53,13 @@ class Archer extends GameCharacter implements Attackable {
     @Override
     public void attack(GameCharacter target) {
         if (this.canAttack(target)) {
-            spendArrows(this.arrows);
+            this.spendArrows(SPENT_ARROWS_COUNT);
             int rangedDamage = this.rangedDamage(this.getWeapon().getDamage());
             System.out.println("==================================");
             System.out.println(this.getName() + " attacks " + target.getName());
             System.out.println(this.getName() + " deals " + rangedDamage + " damage");
             System.out.println("==================================");
-            this.spendArrows(SPENT_ARROWS_COUNT);
-            target.defend(rangedDamage);
-            this.addDealDemage(rangedDamage);
+            this.dealDamage(target, rangedDamage);
         }
     }
 

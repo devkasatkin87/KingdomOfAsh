@@ -10,23 +10,21 @@ public class Main
         Warrior monster = new Warrior(new Weapon("Fists", 5), "Monster", 1, 1000, 1000, 10, 5, 0.15, 2);
 
         int countRounds = 0;
-        boolean isVictory = false;
+        boolean isVictory = monster.isDead();
         int totalDamage = 0;
 
         for (int i = 0; i < 20; i++) {
-            if (monster.isDead()) {
-                isVictory = true;
-                break;
-            }
-            jaina.regenerateMana();
+            if (isVictory) break;
             for (Attackable attacker : attackers) {
                 try {
                     attacker.attack(monster);
-                    if (monster.isDead()) break;
+                    isVictory = monster.isDead();
+                    if (isVictory) break;
                 } catch (IllegalStateException exception) {
                     System.out.println(exception.getMessage());
                 }
             }
+            jaina.regenerateMana();
             countRounds++;
         }
 
@@ -47,9 +45,9 @@ public class Main
         System.out.println("ROUNDS: " + countRounds);
         for (GameCharacter character : party) {
             System.out.println(character.getName());
-            System.out.println("Damage dealt: " + character.getDealDamage());
+            System.out.println("Damage dealt: " + character.getDamageDealt());
             System.out.println();
-            totalDamage += character.getDealDamage();
+            totalDamage += character.getDamageDealt();
         }
         System.out.println("Total damage: " + totalDamage);
 

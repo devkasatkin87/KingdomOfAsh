@@ -6,9 +6,9 @@ abstract class GameCharacter implements Defendable{
     private double criticalChance;
     private Weapon weapon;
     private int armour;
-    private int dealDamage;
+    private int damageDealt;
 
-    private final double CRITICAL_HEALTH_RATIO = 0.3;
+    private static final double CRITICAL_HEALTH_RATIO = 0.3;
 
     public GameCharacter(Weapon weapon, String name, int level, int health, int maxHealth, double criticalChance, int armour) {
         if (name == null || name.isBlank()) throw new IllegalArgumentException("Name cannot be blank");
@@ -55,13 +55,13 @@ abstract class GameCharacter implements Defendable{
         return this.armour;
     }
 
-    public int getDealDamage() {
-        return this.dealDamage;
+    public int getDamageDealt() {
+        return this.damageDealt;
     }
 
-    protected void addDealDemage(int damage) {
+    protected void addDamageDealt(int damage) {
         if (damage < 0) throw new IllegalArgumentException("Damage cannot be negative");
-        this.dealDamage += damage;
+        this.damageDealt += damage;
     }
 
     private void sufferDamage(int damage) {
@@ -153,5 +153,13 @@ abstract class GameCharacter implements Defendable{
             return false;
         }
         return true;
+    }
+
+    protected final void dealDamage(GameCharacter target, int damage) {
+        int healthBefore =  target.getHealth();
+        target.defend(damage);
+        int healthAfter = target.getHealth();
+        int actualDamage = healthBefore - healthAfter;
+        this.addDamageDealt(actualDamage);
     }
 }
