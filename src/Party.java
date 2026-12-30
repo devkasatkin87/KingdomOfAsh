@@ -4,11 +4,11 @@ import java.util.List;
 public class Party {
     private final String name;
     private final int maxSize;
-    private List<GameCharacter> members;
+    private final List<GameCharacter> members;
 
     public Party(String name, int maxSize) {
         if (name == null || name.isBlank()) throw new IllegalArgumentException("Name cannot be null or blank");
-        if (maxSize <= 0) throw new IllegalArgumentException("Max size mast be positive");
+        if (maxSize <= 0) throw new IllegalArgumentException("Max size must be positive");
         members = new ArrayList<>();
         this.name = name;
         this.maxSize = maxSize;
@@ -16,7 +16,7 @@ public class Party {
 
     public void addMember(GameCharacter character) {
         if  (character == null) throw new IllegalArgumentException("Character cannot be null");
-        if (members.contains(character)) throw new IllegalStateException("Character already exists");
+        if (members.contains(character)) throw new IllegalArgumentException("Character already exists");
         if (this.isFull()) throw new IllegalStateException("Max size exceeded");
         members.add(character);
     }
@@ -28,7 +28,6 @@ public class Party {
     }
 
     public GameCharacter removeMember(int index) {
-        if (index < 0 || index >= members.size()) throw new IndexOutOfBoundsException("Invalid index");
         return members.remove(index);
     }
 
@@ -60,7 +59,7 @@ public class Party {
         return members.contains(character);
     }
 
-    public GameCharacter getCharacterByIndex(int index) {
+    public GameCharacter getMember(int index) {
         return members.get(index);
     }
 
@@ -88,20 +87,20 @@ public class Party {
         return alive;
     }
 
-    public int getTotalHelth() {
-        int totalHelthCounter = 0;
+    public int getTotalHealth() {
+        int totalHealthCounter = 0;
         for (GameCharacter character: members) {
-            totalHelthCounter += character.getHealth();
+            totalHealthCounter += character.getHealth();
         }
-        return totalHelthCounter;
+        return totalHealthCounter;
     }
 
-    public int getMaxTotalHelth() {
-        int totalMaxHelthCounter = 0;
+    public int getMaxTotalHealth() {
+        int totalMaxHealthCounter = 0;
         for (GameCharacter character: members) {
-            totalMaxHelthCounter += character.getMaxHealth();
+            totalMaxHealthCounter += character.getMaxHealth();
         }
-        return totalMaxHelthCounter;
+        return totalMaxHealthCounter;
     }
 
     public double getAverageLevel() {
@@ -114,27 +113,27 @@ public class Party {
     }
 
     public GameCharacter getMostInjuredMember() {
-        GameCharacter minCriticalHealthMember = null;
+        GameCharacter minHealthCharacter = null;
         for (GameCharacter character: members) {
-            if (!character.isDead())  minCriticalHealthMember= character;
-            break;
-        }
-        if (minCriticalHealthMember != null) {
-            for (GameCharacter character : members) {
-                if (character.calculateCriticalHealth() < minCriticalHealthMember.calculateCriticalHealth()) {
-                    minCriticalHealthMember = character;
+            if (character.isDead()) continue;
+            if (minHealthCharacter == null) {
+                minHealthCharacter = character;
+            } else {
+                if (character.getHealthRatio() < minHealthCharacter.getHealthRatio()) {
+                    minHealthCharacter = character;
                 }
             }
         }
-        return minCriticalHealthMember;
+        return minHealthCharacter;
     }
 
     public boolean isDefeated() {
-        boolean hasAliveMembers = false;
         for (GameCharacter character: members) {
-            if (!character.isDead())  hasAliveMembers = true;
+            if (!character.isDead()) {
+                return false;
+            }
         }
-        return hasAliveMembers;
+        return true;
     }
 
 }
