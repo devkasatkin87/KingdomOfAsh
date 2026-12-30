@@ -87,4 +87,54 @@ public class Party {
         }
         return alive;
     }
+
+    public int getTotalHelth() {
+        int totalHelthCounter = 0;
+        for (GameCharacter character: members) {
+            totalHelthCounter += character.getHealth();
+        }
+        return totalHelthCounter;
+    }
+
+    public int getMaxTotalHelth() {
+        int totalMaxHelthCounter = 0;
+        for (GameCharacter character: members) {
+            totalMaxHelthCounter += character.getMaxHealth();
+        }
+        return totalMaxHelthCounter;
+    }
+
+    public double getAverageLevel() {
+        if (getSize() == 0) return 0.0;
+        int totalLevel = 0;
+        for (GameCharacter character: members) {
+            totalLevel += character.getLevel();
+        }
+        return (double) totalLevel/members.size();
+    }
+
+    public GameCharacter getMostInjuredMember() {
+        GameCharacter minCriticalHealthMember = null;
+        for (GameCharacter character: members) {
+            if (!character.isDead())  minCriticalHealthMember= character;
+            break;
+        }
+        if (minCriticalHealthMember != null) {
+            for (GameCharacter character : members) {
+                if (character.calculateCriticalHealth() < minCriticalHealthMember.calculateCriticalHealth()) {
+                    minCriticalHealthMember = character;
+                }
+            }
+        }
+        return minCriticalHealthMember;
+    }
+
+    public boolean isDefeated() {
+        boolean hasAliveMembers = false;
+        for (GameCharacter character: members) {
+            if (!character.isDead())  hasAliveMembers = true;
+        }
+        return hasAliveMembers;
+    }
+
 }

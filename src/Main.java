@@ -1,9 +1,9 @@
 public class Main
 {
     public static void main(String[] args) {
-        Warrior arthas = new Warrior(new Weapon("Sword", 10), "Arthas", 1, 100, 100, 10, 5, 0.15, 5);
-        Mage jaina = new Mage(new Weapon("Staff", 5), "Jaina", 1, 70, 70, 50, 50, 10, 0.1, 2);
-        Archer legalas = new Archer(new Weapon("Longbow", 7), "Legalas", 1, 80, 80, 5, 10, 0.1, 3, 10, 10);
+        Warrior arthas = new Warrior(new Weapon("Sword", 10), "Arthas", 1, 0, 100, 10, 5, 0.15, 5);
+        Mage jaina = new Mage(new Weapon("Staff", 5), "Jaina", 1, 0, 70, 50, 50, 10, 0.1, 2);
+        Archer legalas = new Archer(new Weapon("Longbow", 7), "Legalas", 1, 0, 80, 5, 10, 0.1, 3, 10, 10);
 //
 //        Attackable[] attackers = {arthas, jaina, legalas};
 //        GameCharacter[] party = {arthas, jaina, legalas};
@@ -60,18 +60,23 @@ public class Main
 //            party.addMember(arthas);
 //            party.addMember(null);
             party.addMember(jaina);
-            party.addMember(legalas);
+//            party.addMember(legalas);
 //            party.addMember(monster);
 //            System.out.println(party.isEmpty());
 //            System.out.println(party.isFull());
 //            party.getCharacterByIndex(0).show();
-            System.out.println(party.removeMember(legalas));
-            System.out.println(party.removeMember(legalas));
-            party.addMember(legalas);
+//            System.out.println(party.removeMember(legalas));
+//            System.out.println(party.removeMember(legalas));
+//            party.addMember(legalas);
             System.out.println(party.getSize());
             System.out.println(party.getAliveMembers());
 //            System.out.println(party.getMembers().add(legalas));
-            party.showMembers();
+//            party.showMembers();
+            System.out.println(party.getTotalHelth());
+            System.out.println(party.getMaxTotalHelth());
+            System.out.println(party.getAverageLevel());
+            System.out.println(party.getMostInjuredMember());
+            System.out.println(party.isDefeated());
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }

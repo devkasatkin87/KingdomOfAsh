@@ -80,9 +80,13 @@ abstract class GameCharacter implements Defendable{
         return this.health <= 0;
     }
 
+    public double calculateCriticalHealth() {
+        return (double) this.health / this.maxHealth;
+    }
+
     public boolean isCriticalHealth() {
         if (this.isDead()) return false;
-        return (double) this.health / this.maxHealth < CRITICAL_HEALTH_RATIO;
+        return this.calculateCriticalHealth() < CRITICAL_HEALTH_RATIO;
     }
 
     @Override
